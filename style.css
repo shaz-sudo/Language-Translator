@@ -1,0 +1,160 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f3f8;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    color: #333;
+}
+
+p {
+    color: #666;
+}
+
+.translator {
+    background-color: white;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.language-selection {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+select {
+    padding: 12px;
+    flex: 1;
+    border-radius: 6px;
+}
+
+textarea {
+    width: 95%;
+    height: 120px;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+button {
+    background-color: #6254d8;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover {
+    background-color: #4537ad;
+}
+
+#historyList {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#historyList p {
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: white;
+    border-radius: 5px;
+    word-wrap: break-word;
+}
+
+#clearHistoryButton {
+    margin-top: 10px;
+    background-color: #dc3545;
+}
+/* Dark Mode */
+.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode p {
+    color: white;
+}
+
+.dark-mode textarea,
+.dark-mode select {
+    background-color: #333;
+    color: white;
+    border: 1px solid #666;
+}
+
+.dark-mode #historyList {
+    background-color: #222;
+}
+
+.dark-mode #historyList p {
+    background-color: #333;
+    color: white;
+}
+
+/* Dark Mode - Main Translator Card */
+.dark-mode .translator {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+/* Dark Mode - Headings inside translator */
+.dark-mode .translator h2 {
+    color: white;
+}
+
+/* Dark Mode - Character counters */
+.dark-mode .translator p {
+    color: #cccccc;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+
+    .translator {
+        width: 90%;
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .language-selection {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .language-selection select {
+        width: 100%;
+    }
+
+    .language-selection button {
+        width: 50px;
+    }
+
+    textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .translator button {
+        margin: 5px;
+    }
+
+}
