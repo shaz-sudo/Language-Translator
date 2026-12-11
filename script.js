@@ -83,22 +83,34 @@ document.getElementById("copyButton").addEventListener("click", function () {
 
 });
 
-
 // Text-to-Speech
 document.getElementById("speakButton").addEventListener("click", function () {
 
     const text = outputText.value.trim();
 
-    if (text === "" || text === "Translating...") {
+    if (text === "") {
         alert("Please translate some text first!");
         return;
     }
 
-    const speech = new SpeechSynthesisUtterance(text);
-
     const language = targetLanguage.value;
-
+    const speech = new SpeechSynthesisUtterance(text);
     speech.lang = language;
+    const voices = window.speechSynthesis.getVoices();
+
+    // Find a voice matching the selected language
+    const selectedVoice = voices.find(function(voice) {
+        return voice.lang.toLowerCase() === language.toLowerCase();
+    }) || voices.find(function(voice) {
+        return voice.lang.toLowerCase().startsWith(language.toLowerCase() + "-");
+    });
+
+    if (selectedVoice) {
+        speech.voice = selectedVoice;
+    } else {
+        alert("A voice for this language is not available on your device. Please check your phone's speech settings.");
+        return;
+    }
 
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(speech);
@@ -111,8 +123,10 @@ document.getElementById("clearButton").addEventListener("click", function () {
     inputText.value = "";
     outputText.value = "";
 
-    window.speechSynthesis.cancel();
+    document.getElementById("charCount").textContent = "0 / 5000 characters";
     document.getElementById("outputCharCount").textContent = "0 characters";
+
+    window.speechSynthesis.cancel();
 
 });
 // Character Counter
