@@ -83,37 +83,43 @@ document.getElementById("copyButton").addEventListener("click", function () {
 
 });
 
+
 // Text-to-Speech
 document.getElementById("speakButton").addEventListener("click", function () {
 
     const text = outputText.value.trim();
 
-    if (text === "") {
+    if (text === "" || text === "Translating...") {
         alert("Please translate some text first!");
         return;
     }
 
     const language = targetLanguage.value;
     const speech = new SpeechSynthesisUtterance(text);
+
     speech.lang = language;
+
     const voices = window.speechSynthesis.getVoices();
 
-    // Find a voice matching the selected language
+    // Find an exact matching voice
     const selectedVoice = voices.find(function(voice) {
         return voice.lang.toLowerCase() === language.toLowerCase();
     }) || voices.find(function(voice) {
         return voice.lang.toLowerCase().startsWith(language.toLowerCase() + "-");
     });
 
+    // Use matching voice if available.
+    // Otherwise, let the device use its default voice.
     if (selectedVoice) {
         speech.voice = selectedVoice;
-    } else {
-        alert("A voice for this language is not available on your device. Please check your phone's speech settings.");
-        return;
     }
 
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(speech);
+
+    speech.onerror = function() {
+        alert("Speech is not available for this language on your device.");
+    };
 
 });
 
