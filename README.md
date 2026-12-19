@@ -6,7 +6,7 @@ The application allows users to translate text between multiple languages throug
 
 ## 🚀 Live Demo
 
-Visit the deployed project: **[Language Translator](PASTE_YOUR_GITHUB_PAGES_LINK_HERE)**
+Visit the deployed project: **[Language Translator]( https://shaz-sudo.github.io/Language-Translator/)**
 
 ## ✨ Features
 
